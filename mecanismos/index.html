@@ -46,6 +46,13 @@ main{flex:1;min-height:0;display:flex;overflow-y:auto;padding:20px 0;outline:non
 .item i svg{width:14px;height:14px}
 .item b{display:block}
 .item+.destaque{padding-top:10px}
+.par{display:block}
+.par span{display:block;color:var(--suave)}
+.par strong{display:block;color:var(--forte);margin-top:2px}
+.fala{font:600 23px/1.22 var(--titulo);border-left:3px solid var(--rosa);padding-left:14px;text-wrap:pretty}
+.nuvem{display:flex;flex-wrap:wrap;gap:8px}
+.nuvem span{background:var(--claro);border-radius:12px;padding:8px 12px;font-size:17px;line-height:1.3}
+.eixo svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
 
 /* === BLOCO 4: BOTÕES E MÃOZINHA === */
 .acoes{display:flex;gap:12px}
@@ -86,7 +93,16 @@ const flor=(x,y,cor,fundo)=>`<g transform="translate(${x} ${y})" stroke="${cor}"
 const etiqueta=x=>`<g transform="translate(${x} 34)"><path d="M0 18L22 0 44 18V66H0Z" fill="#fff"/><circle cx="22" cy="15" r="3.5"/><text x="22" y="48" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="17" fill="${T}" stroke="none">R$</text></g>`;
 const dia=(x,y,cheio)=>`<rect x="${x}" y="${y}" width="22" height="18" rx="4" ${cheio?`fill="${R}" stroke="${F}"`:`fill="#fff" stroke="#CDBBB7" stroke-dasharray="3 5"`} stroke-width="2"/>`;
 const semana=(y,n)=>[0,1,2,3,4].map(i=>dia(66+i*27,y,i<n)).join('');
+const tx=(x,y,s,c=T,a='start',n=15,w=700)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Karla,sans-serif" font-size="${n}" font-weight="${w}" fill="${c}" stroke="none">${s}</text>`;
+const EIXO=`<svg viewBox="0 0 340 380" fill="none" stroke="${T}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Eixo: cursos soltos ficam no lado incompleto, a tua mentoria fica no lado completo">
+<path d="M6 190H332M324 183l8 7-8 7M170 372V10M163 18l7-8 7 8"/>
+${tx(162,26,'Solução clara',T,'end')}${tx(162,44,'e completa',T,'end')}${tx(178,352,'Solução confusa')}${tx(178,370,'e incompleta')}
+${tx(6,160,'Visão completa',F)}${tx(6,178,'do atendimento',F)}${tx(6,212,'É só mais uma')}${tx(334,212,'Profissional única',T,'end')}${tx(334,230,'e valorizada',T,'end')}
+<g fill="#A8989B" stroke="none"><circle cx="12" cy="247" r="5"/><circle cx="12" cy="273" r="5"/><circle cx="12" cy="316" r="5"/></g>
+${tx(24,252,'Curso de técnica',T,'start',14,500)}${tx(24,278,'Curso genérico',T,'start',14,500)}${tx(24,295,'de Instagram',T,'start',14,500)}${tx(24,321,'Curso genérico',T,'start',14,500)}${tx(24,338,'de tráfego pago',T,'start',14,500)}
+<circle cx="256" cy="76" r="11" fill="${R}" stroke="${F}"/>${tx(256,110,'Tua mentoria',F,'middle',18)}${tx(256,130,'do ambiente ao',T,'middle',14,500)}${tx(256,147,'acompanhamento',T,'middle',14,500)}</svg>`;
 const D={
+  oscila:svg(`<path d="M30 14V112H236" stroke="#CDBBB7"/><path d="M38 84L66 34 94 98 124 28 152 92 182 42 208 100 230 60" stroke="${F}" stroke-width="3.4"/><g fill="${R}" stroke="${F}" stroke-width="2"><circle cx="66" cy="34" r="5"/><circle cx="124" cy="28" r="5"/><circle cx="182" cy="42" r="5"/></g><g fill="#fff" stroke="#A8989B" stroke-width="2"><circle cx="94" cy="98" r="5"/><circle cx="152" cy="92" r="5"/><circle cx="208" cy="100" r="5"/></g>`),
   metade:svg(`<circle cx="130" cy="65" r="50" stroke="#CDBBB7" stroke-dasharray="4 8"/><path d="M130 15A50 50 0 0 0 130 115Z" fill="${R}" stroke="${F}"/>`),
   iguais:svg([14,62,110,158,206].map(etiqueta).join('').replace(/translate\((\d+) 34\)/g,(m,x)=>`translate(${x-2} 30)`)),
   furada:svg(`${onda(84,.5)}<path d="${casco}" fill="#fff"/><path d="M62 78Q130 88 198 78Q188 98 172 98H88Q72 98 62 78Z" fill="${C}" stroke="none"/><path d="${casco}"/><circle cx="130" cy="91" r="6.5" fill="${F}" stroke="${F}"/><path d="M130 82v-9M120 84l-5-7M140 84l5-7" stroke="${F}"/>${onda(106)}${onda(118,.6)}<g transform="rotate(34 188 26)"><path d="M172 14H204L199 42H177Z" fill="#fff"/><path d="M174 14Q188-8 202 14"/></g><path d="M212 40q6 8 0 13q-6-5 0-13M226 47q5 7 0 11q-5-4 0-11" fill="${R}" stroke="${R}"/>`),
@@ -103,10 +119,29 @@ const D={
 const V='<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.4 3.4L13 4.8"/></svg></i>';
 const d=n=>['desenho',D[n]],e=t=>['etapa',t],g=t=>['grande',t],s=t=>['sub',t],t=x=>['texto',x],z=x=>['destaque',x];
 const ok=x=>['item',`${V}<span>${x}</span>`],num=(n,x)=>['item',`<i>${n}</i><span>${x}</span>`];
+const par=(a,b)=>['item par',`<span>${a}</span><strong>${b}</strong>`],fala=x=>['fala',x],nuvem=a=>['nuvem',a.map(x=>`<span>${x}</span>`).join('')];
+const A='Problemas e desejos',B='Crenças',Q='Qual problema eu resolvo?';
 const P='Mecanismo do problema',S='Mecanismo da solução',U='Mecanismo único';
 const TELAS=[
  ['',[['impacto','Te ensinaram a fazer massagem.'],['impacto rosa','Ninguém te ensinou a viver dela.']]],
- ['',[g('Lari, lê como se tu fosse a tua futura aluna.'),t('É com ela que esse texto conversa. São três partes:'),num(1,'<b>Mecanismo do problema</b>Por que a agenda dela não firma.'),num(2,'<b>Mecanismo da solução</b>O caminho pra sair disso.'),num(3,'<b>Mecanismo único</b>Por que o teu jeito funciona.')]],
+ ['',[g('Lari, antes da solução, a gente precisa conhecer a tua futura aluna.'),t('O caminho é este:'),num(1,'<b>Problemas e desejos</b>O que ela vive e o que ela quer.'),num(2,'<b>Crenças</b>No que ela acredita hoje.'),num(3,'<b>Qual problema eu resolvo?</b>Onde tu entra.'),num(4,'<b>Os três mecanismos</b>O problema, a solução e o que te faz única.')]],
+ [A,[d('oscila'),e('A dor número 1'),g('Falta de constância'),t('A agenda oscila e a renda também. Das 8 colegas que responderam a pesquisa, 5 marcaram uma dessas duas coisas.')]],
+ [A,[e('O que ela vive e o que ela quer'),par('Não consegue conquistar clientes','Ter clientes novas chegando'),par('Tem poucas clientes fiéis','Ter clientes fixas o ano todo'),par('Renda imprevisível no fim do mês','Saber quanto vai entrar'),par('Cliente acha caro','Cobrar o valor certo sem medo')]],
+ [A,[e('O que ela vive e o que ela quer'),par('Posta e não gera atendimento','Divulgar sem perder tempo'),par('Gasta com anúncio e curso sem retorno','Investir só no que funciona'),par('Trabalha o dia todo pra pagar conta','Trabalhar umas 6 horas por dia'),par('Falta de direção','Saber qual é o próximo passo')]],
+ [A,[e('O que dá pra ver de fora'),g('Problema externo'),t('Ela investe em curso, anúncio e Instagram, mas a agenda continua oscilando e as clientes fiéis são poucas.')]],
+ [A,[e('Como ela se sente'),g('Problema interno'),t('Ela sabe que merece ser valorizada, mas sente que a cliente não enxerga o valor dela nem tudo o que ela estudou.'),t('E tem medo: do novo, e de não ser boa o suficiente.'),z('Em setembro tu escreveu que ela não reconhece o próprio valor. Qual dos dois é mais verdade?')]],
+ [A,[e('O que não deveria ser assim'),g('Problema filosófico'),fala('“Eu não deveria ter que me transformar em outra pessoa pra parecer profissional e conseguir clientes.”'),t('Essa frase é tua. Outra opção:'),fala('“Eu não deveria ter que passar a vida pagando curso e correndo atrás de cliente pra viver do que eu amo.”'),z('Qual delas a tua aluna diria?')]],
+ [B,[e('O que as tuas colegas responderam'),g('O que precisa pra viver bem da massagem?'),nuvem(['Rotina organizada','Clientes fixos','Saber cobrar','Saber fidelizar e divulgar','Planejamento','Gostar do que faz','Buscar conhecimento sempre'])]],
+ [B,[e('O que as tuas colegas responderam'),g('O que já tentou e não deu o resultado que queria?'),nuvem(['Instagram','Divulgação paga','Tráfego','Aplicativo','Parceria','Muitos cursos'])]],
+ [B,[e('O que as tuas colegas responderam'),g('O que é injusto na profissão?'),nuvem(['Cliente achar caro','Muito profissional cobrando pouco','Trabalhar o dia todo pra pagar contas','Sexualizar o atendimento'])]],
+ [B,[e('Desvendando as crenças'),g('Ainda faltam 3 perguntas'),t('Elas mostram no que a tua aluna acredita. São as que tu vai mandar pras colegas:'),num(1,'O que mais atrapalha pra ter uma agenda constante?'),num(2,'O que te impede de saber quanto vai ganhar no fim do mês?'),num(3,'Quando uma cliente não volta, por que isso acontece?')]],
+ [B,[e('Da crença antiga pra crença nova'),par('“Preciso de mais uma técnica.”','Viver de massagem é outra habilidade, e ela também se aprende.'),par('“Preciso postar o tempo todo.”','Conteúdo só ajuda quando a cliente entende o teu valor.'),par('“A cliente acha caro e pronto.”','Ela ainda não enxergou tudo o que tem por trás do preço.'),par('“Cliente fiel só vem com o tempo.”','Cliente fiel vem de como ela é recebida e acompanhada.')]],
+ [Q,[g('Qual problema eu resolvo?'),t('A massoterapeuta está gastando tempo, dinheiro e energia em técnica nova e divulgação,'),z('sem dar a devida atenção ao que faz a cliente enxergar o valor dela, ficar e voltar.')]],
+ [Q,[e('O que já existe no mercado'),g('Por que não funciona?'),par('Curso de técnica','Melhora a massagem, mas não firma a agenda.'),par('Curso genérico de Instagram e de tráfego pago','Serve pra qualquer negócio. Até pode trazer gente, mas não ensina a fazer a cliente ficar.'),z('Cada um cuida só de um pedaço.')]],
+ [Q,[['eixo',EIXO]]],
+ [Q,[e('A tua solução'),z('Cuidar do atendimento inteiro, na ordem certa: ambiente, posicionamento, atração, recepção e acompanhamento.'),t('Cada passo prepara o próximo: o ambiente mostra o valor, o posicionamento diz pra quem é, a atração traz a pessoa certa, a recepção encanta e o acompanhamento faz ela voltar.')]],
+ [Q,[e('Por que vai funcionar?'),g('Não é dom nem fama, é organização, e isso se aprende.'),t('E quem ensina é tu, que vive de massagem, com agenda cheia e clientes que não te trocam por preço.')]],
+ ['',[g('Agora lê como se tu fosse a tua futura aluna.'),t('É com ela que o texto conversa daqui pra frente. São três partes:'),num(1,'<b>Mecanismo do problema</b>Por que a agenda dela não firma.'),num(2,'<b>Mecanismo da solução</b>O caminho pra sair disso.'),num(3,'<b>Mecanismo único</b>Por que o teu jeito funciona.')]],
  [P,[d('metade'),e('Origem do problema'),g('Formação pela Metade'),s('Só Te Ensinaram a Técnica')]],
  [P,[t('O problema começa na formação.'),t('Tu aprendeu a fazer massagem, mas ninguém te ensinou a viver dela: ter uma agenda que se sustenta sem tomar conta da tua vida.'),t('Sem isso, tu faz o que te ensinaram: atende mais, estuda mais uma técnica e deixa o lazer e o bom viver pra quando sobrar tempo. Quase nunca sobra.'),z('E a massagem, que faz tão bem pra quem recebe, vai ficando pesada pra quem faz.')]],
  [P,[d('iguais'),e('Consequência 1'),g('Só Mais Uma'),s('A Comparação por Preço')]],
