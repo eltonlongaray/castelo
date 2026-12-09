@@ -45,9 +45,8 @@ Ela sabe que merece ser valorizada, mas a cliente não enxerga tudo o que ela es
 
 A culpa não é dela: ninguém ensinou como mostrar esse valor.
 
-### Filosófico (duas opções)
-- "Eu não deveria ter que me transformar em outra pessoa pra parecer profissional e conseguir clientes." *(Larissa)*
-- "Eu não deveria ter que passar a vida pagando curso e correndo atrás de cliente pra viver do que eu amo."` },
+### Filosófico
+"Eu não deveria ter que me transformar em outra pessoa pra parecer profissional e conseguir clientes." *(escolhida pela Larissa, 09/12)*` },
 
 { id: "06.1", ordem: 6, secao: "Mecanismo de vendas", titulo: "Desvendando as crenças", conteudo:
 `As perguntas que mostram no que a massoterapeuta acredita. Perguntar **sem exemplo embaixo**: na primeira pesquisa, várias respostas repetiram os exemplos.
@@ -177,6 +176,8 @@ A pessoa certa chegou. Agora ela precisa se sentir olhada por inteiro, da chegad
 - **O ir além:** mostrar a evolução dela a cada sessão e deixar 2 ou 3 exercícios pra fazer ao acordar. Depois, perguntar como ela está se sentindo e que efeito os exercícios estão fazendo. Quando ela parar naquela postura que machuca a coluna, é de ti que ela vai lembrar.
 
 Tu vira a âncora e o espelho dela: reflete como ela está por fora e por dentro. É daí que vem a constância.
+
+**O que a Larissa já faz hoje depois da sessão:** manda mensagem no outro dia perguntando como a cliente está, segue ela no Instagram e vai interagindo com os stories, sem forçar, só pra manter a conexão.
 
 ### Em resumo: A Nova Realidade (Massagem Leve pra Quem Recebe e pra Quem Faz)
 - A Metade que Faltava → Sabe a técnica e sabe viver dela.
