@@ -152,7 +152,8 @@
         <button class="fer-item" type="button" data-copiar="selecao/"><b>📋 Copiar link do formulário</b><small>Pra mandar no direct pra quem comentou "Eu quero".</small></button>
       </div>
     </div>
-    <a class="btn full hidden" id="construcaoMarca" href="mecanismos/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:0 0 1.1rem">👑 Construção da marca</a>
+    <a class="btn full hidden" id="construcaoMarca" href="mecanismos/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:0 0 .6rem">👑 Construção da marca</a>
+<a class="btn full hidden" id="cardsMarca" href="cards/" style="display:block;text-align:center;text-decoration:none;margin:0 0 1.1rem">🗂️ Cards da marca</a>
     <div class="andar-nav" id="andarNav"></div>
     <div class="hero">
       <p class="eyebrow" id="andarEyebrow"></p>
@@ -329,7 +330,7 @@
   async function mostrarFerramentas(){
     if(_ehAdminDb===null){ try{ var r=await client.rpc('eh_admin'); _ehAdminDb=!r.error && r.data===true; }catch(e){ _ehAdminDb=false; } }
     // A apresentação é da Larissa: só aparece pra ela e pro Elton
-    $('construcaoMarca').classList.toggle('hidden', !_ehAdminDb);
+    $('construcaoMarca').classList.toggle('hidden', !_ehAdminDb); $('cardsMarca').classList.toggle('hidden', !_ehAdminDb);
     document.querySelectorAll('[data-ferramentas]').forEach(function(box){
       box.classList.toggle('hidden', !_ehAdminDb);
       if(box._ligado) return; box._ligado=true;

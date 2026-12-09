@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cards da marca · Larissa Rodrigues</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+  /* === BLOCO 1: ESTILO (mesmo dos painéis do castelo) === */
+  :root{ --bg:#F4F1ED; --ink:#050404; --soft:#55504e; --muted:#8a8381; --rosa:#E48F94; --rosa-txt:#C4646B; --blush:#FCDDDA; --line:rgba(5,4,4,.12); --card:#fffdfa; --ok:#3f7a4d; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--bg); }
+  body{ font-family:"Karla",system-ui,sans-serif; color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .serif{ font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; }
+  .wrap{ max-width:46rem; margin:0 auto; padding:1.4rem 1.1rem 4rem; }
+  .eyebrow{ font-size:.72rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--rosa-txt); }
+  h1{ font-size:2.1rem; line-height:1.05; margin:.3rem 0 .6rem; }
+  .lead{ color:var(--soft); margin-bottom:1rem; }
+  .btn{ border:none; cursor:pointer; background:var(--ink); color:#F4F1ED; font-weight:700; font-size:.88rem; padding:.6rem 1.05rem; border-radius:999px; font-family:inherit; text-decoration:none; display:inline-block; }
+  .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .btn.ok{ background:var(--ok); }
+  .btn:disabled{ opacity:.5; cursor:default; }
+  input{ font-family:inherit; font-size:1rem; padding:.8rem 1rem; border:1px solid var(--line); border-radius:10px; background:var(--card); width:100%; margin-bottom:.7rem; }
+  .login{ max-width:22rem; margin:4rem auto; }
+  .erro{ color:#b3434b; font-size:.9rem; min-height:1.2rem; }
+  .vazio{ text-align:center; color:var(--muted); padding:2.5rem 1rem; }
+  .topo{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.4rem; }
+  .indice{ display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:1.4rem; }
+  .indice a{ font-size:.8rem; font-weight:700; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.3rem .7rem; }
+  .secao{ font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:1.8rem 0 .7rem; }
+  /* cards: borda lateral esquerda de 4px, sem degradê */
+  .card{ background:var(--card); border:1px solid var(--line); border-left:4px solid var(--rosa); border-radius:16px; padding:1.1rem 1.15rem; margin-bottom:1rem; scroll-margin-top:1rem; }
+  .card.final{ border-left-color:var(--line); color:var(--muted); }
+  .cab{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:.6rem; }
+  .cab .n{ font-family:"Cormorant Garamond",serif; font-size:1.6rem; color:var(--rosa-txt); line-height:1; }
+  .cab h2{ font-family:"Cormorant Garamond",serif; font-size:1.45rem; line-height:1.15; flex:1; }
+  .corpo{ font-size:.97rem; color:var(--ink); }
+  .corpo p{ margin:.45rem 0; }
+  .corpo h3{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--rosa-txt); margin:1rem 0 .3rem; }
+  .corpo ul{ list-style:none; margin:.3rem 0; }
+  .corpo li{ position:relative; padding-left:1rem; margin:.3rem 0; }
+  .corpo li::before{ content:""; position:absolute; left:0; top:.62em; width:.4rem; height:.4rem; border-radius:50%; background:var(--rosa); }
+  .corpo em{ color:var(--soft); }
+  .rodape{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; justify-content:space-between; border-top:1px solid var(--line); margin-top:.9rem; padding-top:.7rem; }
+  .data{ font-size:.8rem; color:var(--muted); }
+  textarea{ width:100%; min-height:16rem; font-family:inherit; font-size:.95rem; line-height:1.5; padding:.8rem .9rem; border:1px solid var(--line); border-radius:12px; background:#fff; resize:vertical; }
+  .ajuda{ font-size:.8rem; color:var(--soft); background:var(--blush); border-radius:10px; padding:.55rem .75rem; margin:.5rem 0; }
+  .acoes{ display:flex; gap:.5rem; flex-wrap:wrap; }
+  .aviso{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); background:var(--ink); color:#F4F1ED; padding:.7rem 1.1rem; border-radius:999px; font-size:.9rem; font-weight:600; z-index:9; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="vazio">Carregando…</p></main>
+
+<script src="iniciais.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// === BLOCO 2: CONFIG E AJUDANTES ===
+const SB_URL = "https://gopqajnivmbxjqsiznqi.supabase.co";
+const SB_KEY = "sb_publishable_YBF0cSQt0IlTqVhCyRlduQ_ij2CHBZ5";
+const EMAIL_ELTON = "elton.longaray483@gmail.com";
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+let cards = [], editando = null;
+
+const quem = email => !email ? "" : (String(email).toLowerCase() === EMAIL_ELTON ? "Elton" : "Larissa");
+function quando(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString("pt-BR") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+function avisar(txt){
+  const a = document.createElement("div"); a.className = "aviso"; a.textContent = txt;
+  document.body.appendChild(a); setTimeout(() => a.remove(), 2600);
+}
+
+// === BLOCO 3: TEXTO DO CARD → HTML ("### " subtítulo, "- " item, **negrito**, *itálico*) ===
+function formatar(txt){
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+  let html = "", lista = false;
+  for (const bruta of String(txt || "").split(/\r?\n/)) {
+    const l = bruta.trim();
+    const item = /^[-•]\s+/.test(l);
+    if (lista && !item) { html += "</ul>"; lista = false; }
+    if (!l) continue;
+    if (l.startsWith("### ")) html += `<h3>${inline(l.slice(4))}</h3>`;
+    else if (item) { if (!lista) { html += "<ul>"; lista = true; } html += `<li>${inline(l.replace(/^[-•]\s+/, ""))}</li>`; }
+    else html += `<p>${inline(l)}</p>`;
+  }
+  return html + (lista ? "</ul>" : "");
+}
+
+// === BLOCO 4: LOGIN E DADOS ===
+function telaLogin(msg){
+  app.innerHTML = `<div class="login"><p class="eyebrow">Construção da marca</p><h1 class="serif">Cards da marca</h1>
+    <input id="em" type="email" placeholder="E-mail" autocomplete="username">
+    <input id="pw" type="password" placeholder="Senha" autocomplete="current-password">
+    <p class="erro">${esc(msg || "")}</p><button class="btn" id="ent">Entrar</button>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:1rem">Use o mesmo login do castelo.</p></div>`;
+  const ir = async () => {
+    const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
+    if (error) return telaLogin("E-mail ou senha incorretos."); carregar();
+  };
+  ent.onclick = ir; pw.onkeydown = e => { if (e.key === "Enter") ir(); };
+}
+async function carregar(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return telaLogin();
+  const adm = await sb.rpc("eh_admin");
+  if (adm.error || adm.data !== true) return app.innerHTML = `<p class="vazio">Esses cards são só da Larissa e do Elton.</p>`;
+  let r = await sb.from("cards_marca").select("*").order("ordem");
+  if (r.error) return app.innerHTML = `<p class="vazio">Falta rodar o SQL dos cards.<br><a href="sql.html">Abrir o SQL</a><br><small>${esc(r.error.message)}</small></p>`;
+  // Primeira vez: grava o conteúdo inicial (os que já existem não são tocados)
+  const faltam = (window.CARDS_INICIAIS || []).filter(c => !r.data.some(x => x.id === c.id));
+  if (faltam.length) {
+    const ins = await sb.from("cards_marca").upsert(faltam, { onConflict: "id", ignoreDuplicates: true });
+    if (ins.error) return app.innerHTML = `<p class="vazio">Não consegui criar os cards.<br><small>${esc(ins.error.message)}</small></p>`;
+    r = await sb.from("cards_marca").select("*").order("ordem");
+  }
+  cards = r.data || [];
+  render();
+}
+
+// === BLOCO 5: TELA ===
+function htmlCard(c){
+  const rot = c.atualizado_por ? `Editado em ${quando(c.atualizado_em)} por ${quem(c.atualizado_por)}` : `Criado em ${quando(c.atualizado_em)}`;
+  if (editando === c.id) return `<article class="card" id="c${esc(c.id)}">
+    <div class="cab"><span class="n">${esc(c.id)}</span><h2>${esc(c.titulo)}</h2></div>
+    <textarea id="txt">${esc(c.conteudo)}</textarea>
+    <p class="ajuda"><b>### </b> no começo da linha vira subtítulo · <b>- </b> vira item · <b>**palavra**</b> fica em negrito.</p>
+    <div class="acoes"><button class="btn ok" id="salvar">Salvar</button><button class="btn ghost" id="cancelar">Cancelar</button></div>
+  </article>`;
+  return `<article class="card" id="c${esc(c.id)}">
+    <div class="cab"><span class="n">${esc(c.id)}</span><h2>${esc(c.titulo)}</h2></div>
+    <div class="corpo">${formatar(c.conteudo)}</div>
+    <div class="rodape"><span class="data">${esc(rot)}</span><button class="btn ghost" data-ed="${esc(c.id)}">✏️ Editar</button></div>
+  </article>`;
+}
+function render(){
+  let html = `<p class="eyebrow">Construção da marca</p><h1 class="serif">Cards da marca</h1>
+    <p class="lead">O mapa da marca da Larissa, card por card. Tu e o Elton podem editar, e cada card mostra quando foi a última edição.</p>
+    <div class="topo"><a class="btn ghost" href="../">← Castelo</a><a class="btn ghost" href="../mecanismos/" target="_blank" rel="noopener">👑 Ver a apresentação</a></div>
+    <nav class="indice">${cards.map(c => `<a href="#c${esc(c.id)}">${esc(c.id)}</a>`).join("")}</nav>
+    <p class="secao">Identidade de marca</p>
+    <article class="card final"><div class="cab"><span class="n">01</span><h2>O caminho da aluna</h2></div>
+    <div class="corpo"><p>Fica pro final: é o caminho que a aluna da Larissa vai percorrer.</p></div></article>`;
+  let sec = "Identidade de marca";
+  for (const c of cards) {
+    if (c.secao && c.secao !== sec) { sec = c.secao; html += `<p class="secao">${esc(sec)}</p>`; }
+    html += htmlCard(c);
+  }
+  app.innerHTML = html;
+  app.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => abrir(b.dataset.ed));
+  if (editando) {
+    const t = document.getElementById("txt");
+    t.style.height = Math.max(256, t.scrollHeight + 4) + "px";
+    document.getElementById("salvar").onclick = salvar;
+    document.getElementById("cancelar").onclick = () => { const id = editando; editando = null; render(); ir(id); };
+  }
+}
+function ir(id){ document.getElementById("c" + id)?.scrollIntoView({ block: "start" }); }
+function abrir(id){
+  if (editando && !confirm("Tem um card aberto pra edição. Descartar o que não foi salvo?")) return;
+  editando = id; render(); ir(id); document.getElementById("txt").focus();
+}
+
+// === BLOCO 6: SALVAR (só grava se ninguém editou o card enquanto ele estava aberto) ===
+async function salvar(){
+  const c = cards.find(x => x.id === editando), btn = document.getElementById("salvar");
+  const novo = document.getElementById("txt").value;
+  if (novo === c.conteudo) { editando = null; render(); ir(c.id); return; }
+  btn.disabled = true; btn.textContent = "Salvando…";
+  const r = await sb.from("cards_marca").update({ conteudo: novo }).eq("id", c.id).eq("atualizado_em", c.atualizado_em).select();
+  if (r.error) { btn.disabled = false; btn.textContent = "Salvar"; return alert("Não salvou: " + r.error.message); }
+  if (!r.data.length) {
+    btn.disabled = false; btn.textContent = "Salvar";
+    return alert("Alguém editou esse card enquanto ele estava aberto. Copia o teu texto, recarrega a página e cola de novo.");
+  }
+  Object.assign(c, r.data[0]); editando = null; render(); ir(c.id); avisar("Card salvo ✓");
+}
+
+window.addEventListener("beforeunload", e => { if (editando) { e.preventDefault(); e.returnValue = ""; } });
+carregar();
+</script>
+</body>
+</html>
