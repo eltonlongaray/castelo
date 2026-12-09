@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>SQL dos Cards da marca</title>
+<title>SQL dos Cards e das aprovações</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<h1>SQL dos Cards da marca</h1>
+<h1>SQL dos Cards e das aprovações</h1>
 <ol>
   <li>Abre o Supabase → projeto <b>realeza-holistica</b>.</li>
   <li><b>SQL Editor → New query</b>.</li>
@@ -74,7 +74,27 @@ begin
 end $$;
 drop trigger if exists cards_marca_carimbo on public.cards_marca;
 create trigger cards_marca_carimbo before insert or update on public.cards_marca
-  for each row execute function public.cards_marca_carimbo();</pre>
+  for each row execute function public.cards_marca_carimbo();
+
+-- Aprovação das respostas do castelo: só o Elton aprova; a aluna só vê as dela
+create table if not exists public.aprovacoes_castelo (
+  user_id uuid not null,
+  chave text not null,
+  texto text not null,
+  aprovado_em timestamptz not null default now(),
+  primary key (user_id, chave)
+);
+alter table public.aprovacoes_castelo enable row level security;
+drop policy if exists "aluna ve as dela" on public.aprovacoes_castelo;
+create policy "aluna ve as dela" on public.aprovacoes_castelo for select to authenticated
+  using (auth.uid() = user_id or auth.jwt()->>'email' = 'elton.longaray483@gmail.com');
+drop policy if exists "elton aprova" on public.aprovacoes_castelo;
+create policy "elton aprova" on public.aprovacoes_castelo for insert to authenticated
+  with check (auth.jwt()->>'email' = 'elton.longaray483@gmail.com');
+drop policy if exists "elton reaprova" on public.aprovacoes_castelo;
+create policy "elton reaprova" on public.aprovacoes_castelo for update to authenticated
+  using (auth.jwt()->>'email' = 'elton.longaray483@gmail.com')
+  with check (auth.jwt()->>'email' = 'elton.longaray483@gmail.com');</pre>
 <script>
   // === BLOCO 3: COPIAR ===
   document.getElementById("b").onclick = async () => {

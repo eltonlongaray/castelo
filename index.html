@@ -84,6 +84,11 @@
   textarea:focus{ outline:2px solid var(--gold); } textarea[readonly]{ background:#f6efe0; color:var(--ink-soft); }
   .q-foot{ display:flex; align-items:center; gap:.7rem; margin-top:.7rem; flex-wrap:wrap; }
   .check{ display:none; align-items:center; gap:.35rem; color:var(--good); font-weight:700; font-size:.9rem; } .q.done .check{ display:inline-flex; }
+  .aprov{ display:none; margin-top:.6rem; border-radius:10px; padding:.5rem .75rem; font-size:.84rem; font-weight:700; }
+  .aprov.esp{ display:block; background:#fff4d6; color:#7a5205; border:1px solid var(--gold); }
+  .aprov.ok{ display:block; background:#e6f3e8; color:#2f6b3a; border:1px solid #9cc9a4; }
+  .aprov .btn.aprovar{ margin-left:.5rem; padding:.3rem .8rem; font-size:.8rem; }
+  .acard .qcard{ font-family:"Cinzel",serif; color:var(--royal); font-size:.92rem; margin:1rem 0 .2rem; padding-top:.6rem; border-top:1px solid var(--line); }
   .warn{ display:none; width:100%; margin-top:.6rem; background:#fff4d6; border:1px solid var(--gold); border-radius:10px; padding:.6rem .8rem; font-size:.86rem; color:#7a5205; } .warn.show{ display:block; }
   .saving{ font-size:.8rem; color:var(--ink-soft); }
 
@@ -229,51 +234,85 @@
   var ADMIN_EMAIL="elton.longaray483@gmail.com";
   var client=window.supabase.createClient(SB_URL,SB_KEY);
 
+  // === OS ANDARES SEGUEM OS CARDS DO MAPA HOLÍSTICO (01 a 14) ===
+  // Cada pergunta tem um "id" FIXO: pode mudar texto e ordem, mas nunca troque o id (a resposta é guardada por ele).
+  // "de:[andar,número]" = de onde vem a resposta da versão antiga do castelo (antes de 10/12/2026).
+  var CARDS={
+    '01':'Teste de arquétipo, habilidades e paixões', '02':'Fontes, representações, cores e superpoderes', '03':'Público-alvo e como posso ajudar',
+    '04':'Problemas, dificuldades, medos e desejos', '05':'Problemas externos, internos e filosóficos', '06':'Crenças do público',
+    '07':'Qual problema eu resolvo?', '08':'Mecanismo do problema', '09':'Mecanismo da solução', '10':'Mecanismo único e diferenciais',
+    '11':'A grande tese', '12':'Narrativas', '13':'Pitch de elevador e bio do Instagram', '14':'Brand book'
+  };
   var ANDARES=[
     { titulo:"A Fundação", sub:"Identidade de Marca",
-      desc:"Quem você é — a essência que sustenta toda a sua marca.",
-      entrega:"a sua identidade e o seu arquétipo de marca",
-      intro:"Esse é o <b>primeiro andar</b> — a <b>identidade da sua marca</b>.", perguntas:[
-      {t:"Decisões importantes da sua vida", w:"Quais foram e o que te motivou em cada uma? Ex: 'morei sozinha pra ter liberdade', 'mudei de carreira pra viver meu propósito', 'fiz uma viagem que me transformou'. Isso revela a sua essência."},
-      {t:"O que te emociona?", w:"O que te arrepia, te faz chorar ou vibrar. Ex: um filme de superação, uma música, viajar, ajudar alguém, estar na natureza."},
-      {t:"Sonhos, medos, valores e forças", w:"Ex: sonho de ter liberdade e viver do meu propósito; medo de estagnar; valorizo honestidade e conexão; minha força é acolher e transformar."},
-      {t:"Suas 5 maiores habilidades e paixões", w:"O que você faz bem E ama. Ex: escutar, acolher, ensinar, organizar, criar, comunicar.", ph:"1... 2... 3... 4... 5..."},
-      {t:"Quem mais você poderia ajudar?", w:"Além do seu serviço — e de que forma? Ex: 'pessoas sobrecarregadas, a desacelerar'; 'quem quer recomeçar, com mais autoconfiança'."},
-      {t:"E por fim: qual é o seu arquétipo de marca?", w:"Faça o teste (botão) — o resultado, com as características de cada arquétipo, aparece aqui automático. Depois coloque a pedra.", ph:"Ex: Principal Cuidadora...", arq:true}
+      desc:"Quem você é: a essência que sustenta toda a sua marca.",
+      entrega:"a sua identidade, os seus arquétipos e o seu público",
+      intro:"Esse é o <b>primeiro andar</b>: a <b>identidade da sua marca</b>. Cards 01 a 03 do mapa.", perguntas:[
+      {id:'01a', card:'01', de:[1,1], t:"Decisões importantes da sua vida", w:"Quais foram e o que te motivou em cada uma? Ex: 'morei sozinha pra ter liberdade', 'mudei de carreira pra viver meu propósito', 'fiz uma viagem que me transformou'. Isso revela a sua essência."},
+      {id:'01b', card:'01', de:[1,2], t:"O que te emociona?", w:"O que te arrepia, te faz chorar ou vibrar. Ex: um filme de superação, uma música, viajar, ajudar alguém, estar na natureza."},
+      {id:'01c', card:'01', de:[1,3], t:"Sonhos, medos, valores e forças", w:"Ex: sonho de ter liberdade e viver do meu propósito; medo de estagnar; valorizo honestidade e conexão; minha força é acolher e transformar."},
+      {id:'01d', card:'01', de:[1,4], t:"Suas 5 maiores habilidades e paixões", w:"O que você faz bem E ama. Ex: escutar, acolher, ensinar, organizar, criar, comunicar.", ph:"1... 2... 3... 4... 5..."},
+      {id:'01e', card:'01', de:[1,6], t:"Seus 3 arquétipos de marca, e o papel de cada um", w:"Faça o teste (botão): o resultado aparece aqui sozinho. Depois diga qual arquétipo é o <b>Destino</b> (o porquê), qual é o <b>Veículo</b> (o quê, as ferramentas) e qual é o <b>Jeito</b> (o como). Ex: Destino: Heroína · Veículo: Maga · Jeito: Cuidadora.", ph:"Destino: ... · Veículo: ... · Jeito: ...", arq:true},
+      {id:'02a', card:'02', t:"Fontes e representações", w:"Pra cada um dos seus 3 arquétipos: que tipo de letra e que imagens representam ele? Ex: Cuidadora: letras finas e delicadas; vela, chá quentinho, cobertor aconchegante."},
+      {id:'02b', card:'02', t:"Cores", w:"Que cores combinam com cada arquétipo, e quais ficam na sua marca? Ex: rosa e nude, com o preto só no contraste."},
+      {id:'02c', card:'02', t:"Os 5 superpoderes da sua marca", w:"Escolha, entre as qualidades dos seus 3 arquétipos, as 5 que mais têm a ver com você. Ex: acolhimento, leveza, transformação, intuição e coragem.", ph:"1... 2... 3... 4... 5..."},
+      {id:'03a', card:'03', de:[2,1], t:"Quem é o seu cliente ideal?", w:"Descreva quem quer APRENDER com você. Ex: 'massoterapeuta que já atende, mas ainda não transformou a profissão em segurança financeira e realização'."},
+      {id:'03b', card:'03', de:[1,5], t:"Quem mais você poderia ajudar?", w:"Além do seu serviço, e de que forma? Ex: 'pessoas sobrecarregadas, a desacelerar'; 'quem quer recomeçar, com mais autoconfiança'."},
+      {id:'03c', card:'03', t:"Como você pode ajudar?", w:"Em uma frase: o que você faz, por qual caminho e o que a pessoa ganha. Ex: 'Descomplicando o caminho pra viver da massagem, com agenda constante e tempo pra si.'"}
     ]},
-    { titulo:"O Mecanismo", sub:"Público, Problema e Vendas", pesquisa:true,
-      desc:"Pra quem você fala e qual dor você resolve.",
-      entrega:"o seu público, o seu problema central e o seu diferencial",
-      intro:"Esse é o <b>segundo andar</b> — pra <b>quem</b> você fala e qual <b>dor</b> você resolve.", perguntas:[
-      {sec:"👥 Seu público", t:"Quem é o seu cliente ideal?", w:"Descreva quem quer APRENDER com você. Ex: 'pessoas que querem aprender massagem pra ter uma renda ou mudar de profissão' ou 'terapeutas iniciantes que querem se aperfeiçoar'."},
-      {t:"As 3 maiores dores dele(a)", w:"O que mais incomoda essa pessoa. Ex: 'não sei por onde começar', 'aprendi a teoria mas travo na prática', 'não consigo conquistar clientes'."},
-      {t:"Os medos e dificuldades dele(a)", w:"O que trava. Ex: 'medo de investir e não dar certo', 'não me sentir capaz', 'medo de não conseguir viver disso'."},
-      {sec:"🎯 O problema", t:"O problema EXTERNO", w:"A situação concreta — a barreira real entre a pessoa e o que ela quer. Ex: 'não sei como começar a atender', 'faço curso atrás de curso e não saio do lugar'."},
-      {t:"O problema INTERNO", w:"A EMOÇÃO que isso causa — como a pessoa SE SENTE. Ex: 'me sinto sem segurança, sem direção, com medo de não dar conta'."},
-      {t:"O problema FILOSÓFICO", w:"Aqui você escreve UMA FRASE — uma crença — que expressa a injustiça que a pessoa sente. Use o formato: 'eu não deveria ter que ___ para ___'. Ex: 'não deveria ter que ficar num emprego que não amo pra ter segurança'.", ph:"Eu não deveria ter que ________ para ________"},
-      {t:"Em 1 frase: qual problema você resolve?", w:"O seu posicionamento central — descreva o PROBLEMA que você resolve (não a solução). Ex: 'A massoterapeuta pode ter grande potencial, mas não consegue transformar sua habilidade em um negócio capaz de fidelizar e atrair clientes de forma constante para gerar uma renda crescente e previsível.'"},
-      {sec:"⚙️ O seu mecanismo", t:"Por que esse problema acontece?", w:"A causa raiz que os outros não enxergam. Ex: 'faltou base prática e confiança, não só técnica solta'."},
-      {t:"Como o seu trabalho resolve?", w:"O 'como' — o seu método. Ex: 'ensino mão na massa, do zero ao primeiro cliente, com segurança'."},
-      {t:"O que SÓ você faz de diferente? (seu mecanismo único)", w:"Aquilo que só você entrega — o que te separa de todos os outros do seu ramo. Ex: 'não ensino só técnica; ensino a criar a conexão que fideliza o cliente e faz ele te indicar — coisa que os cursos comuns não fazem'."},
-      // Perguntas novas SEMPRE no fim do andar: a resposta é guardada pelo número da pergunta
-      {t:"O que você faz depois da sessão, pra cliente voltar?", w:"Conte o que você já faz hoje, mesmo que seja simples."},
-      {sec:"💬 A apresentação da sua mentoria", t:"Qual das duas frases a sua aluna diria?", w:"<b>1.</b> “Eu não deveria ter que me transformar em outra pessoa pra parecer profissional e conseguir clientes.”<br><b>2.</b> “Eu não deveria ter que passar a vida pagando curso e correndo atrás de cliente pra viver do que eu amo.”<br>Se preferir, escreva do seu jeito."},
-      {t:"Em qual parte da apresentação você mais se enxergou?", w:"Pode ser também a parte em que enxergou as suas colegas."},
-      {t:"O que não é verdade, ou você falaria de outro jeito?", w:"Pode ser bem sincera. É com a sua resposta que a gente melhora o texto."},
-      {t:"Qual nome para o seu mecanismo único você acha que representaria melhor a terapeuta “edição limitada”?", w:"“Edição Limitada” é um nome provisório, ainda pode mudar."}
+    { titulo:"O Mecanismo", sub:"Mecanismo de Vendas", pesquisa:true,
+      desc:"Pra quem você fala, qual dor você resolve e como.",
+      entrega:"o problema que você resolve e os seus 3 mecanismos",
+      intro:"Esse é o <b>segundo andar</b>: qual <b>dor</b> você resolve e <b>como</b>. Cards 04 a 10 do mapa.", perguntas:[
+      {id:'04a', card:'04', de:[2,2], t:"Os problemas e as dificuldades dele(a)", w:"O que mais incomoda essa pessoa hoje. Ex: 'não consigo conquistar clientes', 'a agenda oscila', 'a cliente acha caro'."},
+      {id:'04b', card:'04', de:[2,3], t:"Os medos dele(a)", w:"O que trava. Ex: 'medo do novo', 'medo de não ser boa o suficiente', 'medo de investir e não dar certo'."},
+      {id:'04c', card:'04', t:"Os desejos dele(a)", w:"É o inverso de cada problema. Ex: 'não consegue clientes' → 'ter clientes novas chegando'; 'renda imprevisível' → 'saber quanto vai entrar'."},
+      {id:'05a', card:'05', de:[2,4], t:"O problema EXTERNO", w:"A situação concreta, a barreira real entre a pessoa e o que ela quer. Ex: 'investe em curso e anúncio, mas a agenda continua oscilando'."},
+      {id:'05b', card:'05', de:[2,5], t:"O problema INTERNO", w:"A EMOÇÃO que o problema externo causa: como a pessoa SE SENTE. Ex: 'de tanto ouvir que está caro, começa a duvidar de si mesma'. Nunca culpe a pessoa: a culpa não é dela."},
+      {id:'05c', card:'05', de:[2,6], t:"O problema FILOSÓFICO", w:"UMA FRASE com a injustiça que a pessoa sente, no formato 'eu não deveria ter que ___ para ___'. Ex: 'eu não deveria ter que me transformar em outra pessoa pra parecer profissional e conseguir clientes'.", ph:"Eu não deveria ter que ________ para ________"},
+      {id:'06a', card:'06', t:"O que o seu público acredita", w:"Pergunte pro seu público (formulário ou caixinha), <b>sem dar exemplo</b>: O que é fundamental pra (desejo)? Por que ainda não (desejo)? O que te impede de (desejo)? Por que (problema externo)? O que você pensa sobre (assunto)? Em uma palavra, o que é mais importante pra (desejo)? Cole aqui as respostas."},
+      {id:'06b', card:'06', t:"Da crença antiga pra crença nova", w:"Pra cada crença que apareceu, escreva a crença nova que a sua solução ensina. Ex: 'Preciso de mais uma técnica' → 'Viver de massagem é outra habilidade, e ela também se aprende.'"},
+      {id:'07a', card:'07', de:[2,7], t:"Em 1 frase: qual problema você resolve?", w:"Descreva o PROBLEMA (não a solução): quem está perdendo o quê, e por quê. Ex: 'A massoterapeuta está gastando tempo, dinheiro e energia em técnica nova e divulgação, porque ninguém mostrou pra ela o que faz a cliente enxergar o seu valor, ficar e voltar.'"},
+      {id:'07b', card:'07', t:"Que outras soluções existem no mercado, e por que não funcionam?", w:"Ex: 'cursos de técnica e cursos genéricos de Instagram e tráfego. Cada um cuida só de um pedaço.'"},
+      {id:'07c', card:'07', t:"Qual é a sua única solução, e por que ela vai funcionar?", w:"O que só o seu caminho faz, e por que dá resultado. Ex: 'cuidar do atendimento inteiro, na ordem certa. Não é dom nem fama, é organização, e isso se aprende.'"},
+      {id:'08a', card:'08', de:[2,8], t:"Por que esse problema acontece? (a origem)", w:"A causa raiz que os outros não enxergam, com um nome marcante. Ex: 'Formação pela Metade: só te ensinaram a técnica'."},
+      {id:'08b', card:'08', t:"As 3 consequências, uma levando à outra", w:"O que a origem causa, em cadeia, cada uma com um nome. Ex: 'Só Mais Uma' (comparação por preço) → 'Canoa Furada' (esforço que vaza) → 'Relação Descartável' (a cliente não fica)."},
+      {id:'09a', card:'09', de:[2,9], t:"Como o seu trabalho resolve?", w:"A origem da solução e os 3 passos, cada um respondendo a uma consequência do problema. Ex: 'Valor à Primeira Vista → Buraco Tapado, Remo na Mão → Vínculo que Fica'."},
+      {id:'09b', card:'09', de:[2,11], t:"O que você faz depois do atendimento, pra cliente voltar?", w:"Conte o que você já faz hoje, mesmo que seja simples."},
+      {id:'10a', card:'10', de:[2,10], t:"O que SÓ você faz de diferente? (seu mecanismo único)", w:"Aquilo que só você entrega e que te separa de todos os outros do seu ramo. Ex: 'não ensino só técnica; ensino a criar a conexão que fideliza a cliente'."},
+      {id:'10b', card:'10', de:[2,15], t:"Qual é o nome do seu mecanismo único?", w:"Um nome curto e marcante pro seu jeito único de resolver o problema. Ex: 'Realeza Holística'."},
+      {id:'10c', card:'10', t:"Os seus diferenciais", w:"3 ou 4 coisas que o seu método faz e os outros não. Ex: 'a marca é criada a partir da sua essência, sem você virar outra pessoa'."}
+    ]},
+    { titulo:"A Torre", sub:"Posicionamento",
+      desc:"Como a sua marca é vista e lembrada, de longe.",
+      entrega:"a sua grande tese, a sua história, o seu pitch e o seu brand book",
+      intro:"Esse é o <b>terceiro andar</b>: o <b>posicionamento</b>, como a sua marca é vista de longe. Cards 11 a 14 do mapa.", perguntas:[
+      {id:'11a', card:'11', t:"As frases da sua grande tese", w:"Complete pelo menos 5, com o que você acredita: 'Eu acredito que (__) é fundamental para (__)' · '(__) é o melhor caminho para (__)' · '(__) deveria ser (__)' · 'sem (__) não existe (__)' · '(__) é maior que (__)'."},
+      {id:'11b', card:'11', t:"A sua grande tese em 1 frase", w:"As pessoas não compram o serviço, compram o significado por trás dele. Ex: 'Gestão é liberdade'; 'Te ensinaram a fazer massagem. Ninguém te ensinou a viver dela.'"},
+      {id:'12a', card:'12', t:"A sua história", w:"O momento em que você viveu o problema que hoje resolve, o que você descobriu e o que mudou. É a base das suas narrativas."},
+      {id:'12b', card:'12', t:"Atrair, conectar e vender", w:"Uma ideia de conteúdo pra cada etapa: <b>provocar</b> (chamar a atenção pro problema), <b>defender a sua tese</b> e <b>apontar pra solução</b>."},
+      {id:'13a', card:'13', t:"Pitch de elevador", w:"Em 1 ou 2 frases: o que você faz, pra quem e o que a pessoa ganha. Ex: 'Mentor de terapeutas que querem ser a única opção do seu cliente e ser muito bem pagos por isso.'"},
+      {id:'13b', card:'13', t:"Bio do Instagram", w:"4 linhas: quem é você · o que você faz · a sua promessa, com 2 palavras que representam a sua marca · uma chamada pra ação no final."},
+      {id:'14a', card:'14', t:"Fontes da sua marca", w:"Uma fonte pra títulos e uma pro texto, que combinem com os seus arquétipos. Ex: Cormorant Garamond nos títulos e Karla no texto."},
+      {id:'14b', card:'14', t:"Cores, sensações e superpoderes", w:"As cores da marca e o que cada uma transmite, junto com os seus 5 superpoderes. Ex: rosa = acolhimento; nude = leveza."}
     ]}
   ];
-  function key(a,i){ return (i+1)+') '+ANDARES[a].perguntas[i].t; }
-  // remapeia respostas antigas (títulos diferentes) pras chaves atuais, casando pelo número da pergunta
-  function remap(a, oldResp){
-    if(a<0||a>=ANDARES.length||!oldResp) return oldResp||{};
-    var out={};
-    ANDARES[a].perguntas.forEach(function(q,i){
-      var nk=key(a,i), num=(i+1)+')';
-      if(oldResp[nk]!=null){ out[nk]=oldResp[nk]; return; }
-      for(var kk in oldResp){ if(kk.indexOf(num)===0){ out[nk]=oldResp[kk]; return; } }
+  function key(a,i){ return ANDARES[a].perguntas[i].id; }
+  // Junta as respostas de todos os andares guardados (versão nova pelo id, versão antiga pelo número)
+  // e devolve { andares:{1:{id:resp},...}, extras:[{andar,chave,resp}] } com o que não tem lugar na versão nova.
+  function migrar(brutos){
+    var out={}, usadas={};
+    ANDARES.forEach(function(A,a){
+      out[a+1]={};
+      A.perguntas.forEach(function(q){
+        for(var n in brutos){ var r=brutos[n]||{}; if(r[q.id]!=null && r[q.id]!==''){ out[a+1][q.id]=r[q.id]; usadas[n+'|'+q.id]=1; return; } }
+        if(q.de){ var r2=brutos[q.de[0]]||{}, num=q.de[1]+')';
+          for(var kk in r2){ if(kk.indexOf(num+' ')===0){ if(r2[kk]) out[a+1][q.id]=r2[kk]; usadas[q.de[0]+'|'+kk]=1; return; } } }
+      });
     });
-    return out;
+    var extras=[];
+    for(var n in brutos){ var r=brutos[n]||{}; for(var kk in r){ if(!usadas[n+'|'+kk] && r[kk] && !/^\d\d[a-z]$/.test(kk)) extras.push({andar:n, chave:kk, resp:r[kk]}); } }
+    return { andares:out, extras:extras };
   }
 
   var $=function(id){return document.getElementById(id);};
@@ -347,13 +386,16 @@
     });
   }
   // ---------- ALUNA (MULTI-ANDAR) ----------
-  var rows={}, cur=0, prevDone=null;
+  var rows={}, rowsRaw={}, APROV={}, cur=0, prevDone=null;
   function nome(){ return (USER.user_metadata&&USER.user_metadata.nome)||(USER.email||'').split('@')[0]; }
   async function initAluna(){
     show('alunaView'); $('alunaAsAdmin').classList.toggle('hidden', !isAdmin);
     $('alunaWho').textContent='👤 '+nome(); $('oiNome').textContent='Oi, '+nome()+'! 👋';
     var r=await client.from('respostas_castelo').select('andar,respostas').eq('user_id',USER.id);
-    rows={}; if(r.data) r.data.forEach(function(x){ rows[x.andar]=remap(x.andar-1, x.respostas||{}); });
+    rowsRaw={}; if(r.data) r.data.forEach(function(x){ rowsRaw[x.andar]=x.respostas||{}; });
+    rows=migrar(rowsRaw).andares;
+    APROV={}; try{ var ap=await client.from('aprovacoes_castelo').select('chave,texto,aprovado_em').eq('user_id',USER.id);
+      if(ap.data) ap.data.forEach(function(x){ APROV[x.chave]=x; }); }catch(e){}
     // abre o primeiro andar incompleto
     var abrir=0; for(var a=0;a<ANDARES.length;a++){ if(!andarCompleto(a)){ abrir=a; break; } if(a===ANDARES.length-1) abrir=a; }
     renderNav(); abrirAndar(abrir);
@@ -381,14 +423,16 @@
   }
   function renderQuestions(a){
     var wrap=$('questions'); wrap.innerHTML=''; var br=$('bricks'); br.innerHTML='';
+    var cardAnt=null;
     ANDARES[a].perguntas.forEach(function(q,i){
-      if(q.sec){ var h=document.createElement('div'); h.className='q-sec'; h.textContent=q.sec; wrap.appendChild(h); }
+      if(q.card && q.card!==cardAnt){ cardAnt=q.card; var h=document.createElement('div'); h.className='q-sec'; h.textContent='Card '+q.card+' · '+CARDS[q.card]; wrap.appendChild(h); }
       var d=document.createElement('div'); d.className='q'; d.setAttribute('data-idx',i);
       var arq=q.arq?'<a class="test-link" href="teste/" target="_blank" rel="noopener">🔮 Fazer o teste de arquétipos</a>':'';
       d.innerHTML='<div class="q-head"><div class="q-num">'+(i+1)+'</div><div><div class="q-title">'+esc(q.t)+'</div><div class="q-why">'+q.w+'</div></div></div>'+
         arq+'<textarea placeholder="'+esc(q.ph||'Escreva aqui...')+'"></textarea>'+
         '<div class="q-foot"><button class="btn colocar">Colocar pedra 🧱</button><span class="check">✓ Pedra colocada</span><span class="saving hidden">salvando…</span></div>'+
-        '<div class="warn">⚠️ Você mudou uma resposta já enviada. Se precisar, avise o Élton. 💬</div>';
+        '<div class="aprov"></div>'+
+        '<div class="warn">⚠️ Se você mudar essa resposta, ela volta a esperar a aprovação do Elton.</div>';
       wrap.appendChild(d);
       var b=document.createElement('div'); b.className='brick'; b.textContent=(i+1); br.appendChild(b);
       var ta=d.querySelector('textarea'),btn=d.querySelector('.colocar'),warn=d.querySelector('.warn');
@@ -396,7 +440,7 @@
         if(!d.classList.contains('done')){
           if(ta.value.trim()===''){ ta.focus(); return; }
           rows[cur+1]=rows[cur+1]||{}; rows[cur+1][key(cur,i)]=ta.value.trim();
-          setDone(d,ta,btn,true); warn.classList.remove('show'); salvar(d); refresh();
+          setDone(d,ta,btn,true); warn.classList.remove('show'); salvar(d); statusAprov(d,cur,i); refresh();
         } else { setDone(d,ta,btn,false); warn.classList.add('show'); ta.focus(); }
       });
       ta.addEventListener('input',function(){ var st=rows[cur+1]||{}; if(!d.classList.contains('done') && st[key(cur,i)] && ta.value.trim()!==st[key(cur,i)]) warn.classList.add('show'); });
@@ -411,16 +455,27 @@
     document.querySelectorAll('#questions .q').forEach(function(card){
       var i=+card.getAttribute('data-idx'),ta=card.querySelector('textarea'),btn=card.querySelector('.colocar');
       if(st[key(a,i)]){ ta.value=st[key(a,i)]; setDone(card,ta,btn,true); }
+      statusAprov(card,a,i);
     });
+  }
+  // Toda resposta espera a aprovação do Elton. A aprovação só vale pro texto que ele aprovou.
+  function quandoBR(iso){ try{ return new Date(iso).toLocaleDateString('pt-BR'); }catch(e){ return ''; } }
+  function statusAprov(card,a,i){
+    var el=card.querySelector('.aprov'), resp=(rows[a+1]||{})[key(a,i)], ap=APROV[key(a,i)];
+    if(!resp){ el.className='aprov'; el.innerHTML=''; return; }
+    if(ap && ap.texto===resp){ el.className='aprov ok'; el.innerHTML='✅ Aprovada pelo Elton em '+quandoBR(ap.aprovado_em); }
+    else { el.className='aprov esp'; el.innerHTML='⏳ Aguardando aprovação do Elton. Vocês revisam juntos na mentoria.'; }
   }
   async function salvar(card){
     var sv=card.querySelector('.saving'); sv.classList.remove('hidden');
-    var payload={ user_id:USER.id, aluna:nome(), andar:cur+1, respostas:rows[cur+1], texto:montarTexto(cur) };
+    // guarda junto o que já estava salvo (inclusive respostas da versão antiga do castelo), pra nada se perder
+    rowsRaw[cur+1]=Object.assign({}, rowsRaw[cur+1]||{}, rows[cur+1]);
+    var payload={ user_id:USER.id, aluna:nome(), andar:cur+1, respostas:rowsRaw[cur+1], texto:montarTexto(cur) };
     var res=await client.from('respostas_castelo').upsert(payload,{ onConflict:'user_id,andar' });
     sv.classList.add('hidden');
   }
   function montarTexto(a){ var m='🏰 Andar '+(a+1)+' — '+nome()+' ('+ANDARES[a].sub+')\n\n'; var st=rows[a+1]||{};
-    ANDARES[a].perguntas.forEach(function(q,i){ m+=(i+1)+') '+q.t+':\n'+(st[key(a,i)]||'—')+'\n\n'; }); return m; }
+    ANDARES[a].perguntas.forEach(function(q,i){ m+='Card '+q.card+' · '+q.t+':\n'+(st[key(a,i)]||'—')+'\n\n'; }); return m; }
   function refresh(){
     var done=0; document.querySelectorAll('#questions .q').forEach(function(c){ if(c.classList.contains('done')) done++; });
     var total=ANDARES[cur].perguntas.length; $('count').textContent=done;
@@ -452,6 +507,7 @@
   window.addEventListener('storage',function(e){ if(e.key==='castelo-larissa-arq-result') autofillArq(); });
 
   // ---------- ADMIN (Home com cards → detalhe do castelo) ----------
+  var APROV_ADM={};
   var TOTAL_PEDRAS=ANDARES.reduce(function(s,A){ return s+A.perguntas.length; },0);
   function initAdmin(){ show('adminView'); $('adminWho').textContent='👑 '+(USER.email||''); mostrarHome(); carregarAdmin(); }
   function mostrarHome(){ $('adminHome').classList.remove('hidden'); $('adminDetail').classList.add('hidden'); }
@@ -467,12 +523,16 @@
     var by={};
     rws.forEach(function(row){
       var kk=row.user_id||('anon:'+(row.aluna||'?'));
-      if(!by[kk]) by[kk]={ aluna:row.aluna, andares:{}, last:null };
+      if(!by[kk]) by[kk]={ uid:row.user_id, aluna:row.aluna, raw:{}, last:null };
       if(row.aluna) by[kk].aluna=row.aluna;
-      by[kk].andares[row.andar]=remap(row.andar-1, row.respostas||{});
+      by[kk].raw[row.andar]=row.respostas||{};
       var dt=row.criado_em?new Date(row.criado_em):null; if(dt&&(!by[kk].last||dt>by[kk].last)) by[kk].last=dt;
     });
+    APROV_ADM={}; try{ var ap=await client.from('aprovacoes_castelo').select('*');
+      if(ap.data) ap.data.forEach(function(x){ (APROV_ADM[x.user_id]=APROV_ADM[x.user_id]||{})[x.chave]=x; }); }catch(e){}
     var people=Object.keys(by).map(function(kk){ var p=by[kk];
+      var mg=migrar(p.raw); p.andares=mg.andares; p.extras=mg.extras; p.aprov=APROV_ADM[p.uid]||{};
+      p.esperando=0; ANDARES.forEach(function(A,a){ var st=p.andares[a+1]||{}; A.perguntas.forEach(function(_,i){ var k=key(a,i); if(st[k] && !(p.aprov[k] && p.aprov[k].texto===st[k])) p.esperando++; }); });
       var done=0; ANDARES.forEach(function(A,a){ var st=p.andares[a+1]; if(st) A.perguntas.forEach(function(_,i){ if(st[key(a,i)]) done++; }); });
       p.done=done; return p; });
     people.sort(function(a,b){ return b.done-a.done || (a.aluna||'').localeCompare(b.aluna||''); });
@@ -489,7 +549,7 @@
       card.innerHTML='<div class="pav">'+esc(ini)+'</div><div class="pn">'+esc(p.aluna||'—')+'</div>'+
         '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="pmeta">'+p.done+' de '+TOTAL_PEDRAS+' pedras · '+pct+'%'+(when?' · '+when:'')+'</div>'+
-        '<div class="pchips">'+chips+'</div>';
+        '<div class="pchips">'+chips+(p.esperando?'<span class="pchip part">⏳ '+p.esperando+' pra aprovar</span>':'')+'</div>';
       card.addEventListener('click', function(){ abrirDetalhe(p); });
       grid.appendChild(card);
     });
@@ -520,16 +580,32 @@
     ANDARES.forEach(function(A,a){
       var st=p.andares[a+1]||{};
       var d=A.perguntas.filter(function(_,i){return st[key(a,i)];}).length, n=A.perguntas.length;
-      var qas='';
+      var qas='', cardAnt=null;
       A.perguntas.forEach(function(q,i){
-        var ans=st[key(a,i)]||'';
-        qas+='<div class="qa"><div class="q2">'+(i+1)+') '+esc(q.t)+'</div><div class="a2'+(ans?'':' vazio2')+'">'+(ans?esc(ans):'— (ainda não respondido)')+'</div></div>';
+        var k=key(a,i), ans=st[k]||'', ap=p.aprov[k], ok=ans && ap && ap.texto===ans;
+        if(q.card!==cardAnt){ cardAnt=q.card; qas+='<div class="qcard">Card '+q.card+' · '+esc(CARDS[q.card])+'</div>'; }
+        var stt=!ans?'':(ok?'<div class="aprov ok">✅ Aprovada em '+quandoBR(ap.aprovado_em)+'</div>':'<div class="aprov esp">⏳ Aguardando aprovação <button class="btn aprovar" data-k="'+k+'">✅ Aprovar</button></div>');
+        qas+='<div class="qa"><div class="q2">'+esc(q.t)+'</div><div class="a2'+(ans?'':' vazio2')+'">'+(ans?esc(ans):'— (ainda não respondido)')+'</div>'+stt+'</div>';
       });
       var c=document.createElement('div'); c.className='acard';
       c.innerHTML='<div class="top"><span class="aluna">'+esc(A.titulo)+'</span><span class="badge">Andar '+(a+1)+' · '+d+'/'+n+'</span></div>'+
         '<div class="desc">'+esc(A.desc||'')+'</div>'+qas;
       list.appendChild(c);
     });
+    if(p.extras && p.extras.length){
+      var x=document.createElement('div'); x.className='acard';
+      x.innerHTML='<div class="top"><span class="aluna">Respostas da versão antiga do castelo</span></div><div class="desc">Perguntas que não existem mais, guardadas pra consulta.</div>'+
+        p.extras.map(function(e){ return '<div class="qa"><div class="q2">'+esc(e.chave)+'</div><div class="a2">'+esc(e.resp)+'</div></div>'; }).join('');
+      list.appendChild(x);
+    }
+    list.querySelectorAll('.aprovar').forEach(function(b){ b.addEventListener('click', async function(){
+      var k=b.getAttribute('data-k'), texto=null;
+      ANDARES.forEach(function(A,a){ if((p.andares[a+1]||{})[k]) texto=p.andares[a+1][k]; });
+      b.disabled=true; b.textContent='Aprovando…';
+      var res=await client.from('aprovacoes_castelo').upsert({ user_id:p.uid, chave:k, texto:texto, aprovado_em:new Date().toISOString() },{ onConflict:'user_id,chave' }).select();
+      if(res.error){ b.disabled=false; b.textContent='✅ Aprovar'; alert('Não aprovou: '+res.error.message+(/aprovacoes_castelo/.test(res.error.message)?'\n\nFalta rodar o SQL das aprovações.':'')); return; }
+      p.aprov[k]=res.data[0]; var y=window.scrollY; abrirDetalhe(p); window.scrollTo(0,y);
+    }); });
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
