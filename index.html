@@ -146,8 +146,6 @@
     <div class="ferramentas hidden" data-ferramentas>
       <button class="fer-tit" type="button" data-fer-tog>🧰 Suas ferramentas <span data-fer-seta>▾</span></button>
       <div class="fer-corpo hidden" data-fer-corpo>
-        <a class="fer-item" href="cards/"><b>🗂️ Cards da marca</b><small>O mapa da marca da Larissa, card por card. Vocês dois editam.</small></a>
-        <a class="fer-item" href="mecanismos/" target="_blank" rel="noopener"><b>👑 Construção da marca</b><small>A apresentação dos problemas, das crenças e dos 3 mecanismos.</small></a>
         <a class="fer-item" href="selecao/painel/"><b>📝 Respostas da seleção</b><small>Quem se inscreveu na aula e o que respondeu. Aqui você seleciona.</small></a>
         <a class="fer-item" href="vendas/"><b>📊 Vendas da mentoria</b><small>Quem pagou, quem falta, mensagens prontas pro WhatsApp, roteiro e QR.</small></a>
         <a class="fer-item" href="mentoria/"><b>💳 Página da mentoria</b><small>A página de inscrição e pagamento que as pessoas veem.</small></a>
@@ -201,8 +199,6 @@
       <div class="ferramentas hidden" data-ferramentas>
       <button class="fer-tit" type="button" data-fer-tog>🧰 Suas ferramentas <span data-fer-seta>▾</span></button>
       <div class="fer-corpo hidden" data-fer-corpo>
-        <a class="fer-item" href="cards/"><b>🗂️ Cards da marca</b><small>O mapa da marca da Larissa, card por card. Vocês dois editam.</small></a>
-        <a class="fer-item" href="mecanismos/" target="_blank" rel="noopener"><b>👑 Construção da marca</b><small>A apresentação dos problemas, das crenças e dos 3 mecanismos.</small></a>
         <a class="fer-item" href="selecao/painel/"><b>📝 Respostas da seleção</b><small>Quem se inscreveu na aula e o que respondeu. Aqui você seleciona.</small></a>
         <a class="fer-item" href="vendas/"><b>📊 Vendas da mentoria</b><small>Quem pagou, quem falta, mensagens prontas pro WhatsApp, roteiro e QR.</small></a>
         <a class="fer-item" href="mentoria/"><b>💳 Página da mentoria</b><small>A página de inscrição e pagamento que as pessoas veem.</small></a>
@@ -219,6 +215,7 @@
       <button class="btn ghost" id="detBack">← Voltar pra lista</button>
       <h1 id="detNome"></h1>
       <p class="sub" id="detProg"></p>
+      <div id="detArsenal"></div>
       <div id="adminList"></div>
     </div>
   </div>
@@ -498,10 +495,27 @@
     });
   }
 
+  // O arsenal de cada aluna: o que é só dela (não vai nas ferramentas gerais).
+  // Pra uma aluna nova, acrescente outra entrada com o nome dela e os links.
+  var ARSENAIS=[
+    { quem:/larissa/i, itens:[
+      { href:'cards/', ico:'🗂️', t:'Cards da marca', d:'O mapa da marca, card por card. Vocês dois editam, com a data da última edição.' },
+      { href:'mecanismos/', ico:'👑', t:'Construção da marca', d:'A apresentação dos problemas, das crenças e dos 3 mecanismos.', nova:true }
+    ]}
+  ];
+  function arsenalDe(p){
+    var a=ARSENAIS.filter(function(x){ return x.quem.test(p.aluna||''); })[0];
+    if(!a) return '';
+    return '<div class="ferramentas"><div class="fer-tit" style="cursor:default">🧰 Arsenal da '+esc((p.aluna||'').split(' ')[0])+'</div><div class="fer-corpo">'+
+      a.itens.map(function(i){ return '<a class="fer-item" href="'+i.href+'"'+(i.nova?' target="_blank" rel="noopener"':'')+'><b>'+i.ico+' '+esc(i.t)+'</b><small>'+esc(i.d)+'</small></a>'; }).join('')+
+      '</div></div>';
+  }
+
   function abrirDetalhe(p){
     $('adminHome').classList.add('hidden'); $('adminDetail').classList.remove('hidden');
     $('detNome').textContent='🏰 '+(p.aluna||'—');
     $('detProg').textContent=p.done+' de '+TOTAL_PEDRAS+' pedras colocadas';
+    $('detArsenal').innerHTML=arsenalDe(p);
     var list=$('adminList'); list.innerHTML='';
     ANDARES.forEach(function(A,a){
       var st=p.andares[a+1]||{};
