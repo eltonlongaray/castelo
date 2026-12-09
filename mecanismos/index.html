@@ -121,8 +121,18 @@ const d=n=>['desenho',D[n]],e=t=>['etapa',t],g=t=>['grande',t],s=t=>['sub',t],t=
 const ok=x=>['item',`${V}<span>${x}</span>`],num=(n,x)=>['item',`<i>${n}</i><span>${x}</span>`];
 const par=(a,b)=>['item par',`<span>${a}</span><strong>${b}</strong>`],fala=x=>['fala',x],nuvem=a=>['nuvem',a.map(x=>`<span>${x}</span>`).join('')];
 const A='Problemas e desejos',B='Crenças',Q='Qual problema eu resolvo?';
+const I='Identidade de marca',cor=(c,n)=>`<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c};border:1px solid var(--linha);vertical-align:-3px;margin-right:8px"></span>${n}`;
 const P='Mecanismo do problema',S='Mecanismo da solução',U='Mecanismo único';
 const TELAS=[
+ ['',[['impacto','A tua marca começa em ti.'],['impacto rosa','Depois, na tua aluna.']]],
+ [I,[g('Lari, primeiro a gente olha pra ti.'),t('Quem tu é, o que tu tem de mais forte e pra quem tu fala. É a base de tudo o que vem depois.')]],
+ [I,[e('O teu arquétipo'),g('Cuidadora, com o toque da Maga'),num(1,'<b>Cuidadora</b>A tua base: como tu atende e acolhe. Segurança, escuta, “tu não está sozinha”.'),num(2,'<b>Maga</b>O teu diferencial: a transformação, o resultado que parece magia.'),num(3,'<b>Heroína</b>O tempero: o resultado que tu conquista, renda e liberdade.')]],
+ [I,[e('Habilidades e paixões'),g('O que tu faz bem e ama fazer'),nuvem(['Comunicar','Cuidar','Acolher','Escuta ativa','Perceber'])]],
+ [I,[e('O teu superpoder'),g('“Eu acolho e transformo.”'),t('Tu cuida da pessoa e leva ela a outro lugar.')]],
+ [I,[e('O que representa a tua marca'),nuvem(['Mãos','Toque','Ambiente quente','Velas','Natureza','Luz'])]],
+ [I,[e('Cores e fontes'),g('Rosa, preto e branco'),t(cor('#E48F94','Rosa')+'<br>'+cor('#050404','Preto')+'<br>'+cor('#F1EEE9','Branco')),t('Títulos em <b style="font-family:var(--titulo)">Cormorant Garamond</b>, delicada e elegante. Textos em <b>Karla</b>, moderna e fácil de ler.')]],
+ [I,[e('Pra quem tu fala'),g('A massoterapeuta que já atende'),t('Já sabe fazer massagem, já fez cursos e já tem clientes, mas ainda não transformou a profissão em segurança financeira e realização.'),z('Ela sente que tem potencial e está perdida no próximo passo.')]],
+ [I,[e('Quem tu quer atrair'),g('Pessoas parecidas contigo'),t('Que gostariam de ter o estilo de vida que tu leva. Tu gosta de viajar.'),z('E mesmo quem não quer viajar quer mais tempo pra si, pra família, e se sentir menos cansada.')]],
  ['',[['impacto','Te ensinaram a fazer massagem.'],['impacto rosa','Ninguém te ensinou a viver dela.']]],
  ['',[g('Lari, antes da solução, a gente precisa conhecer a tua futura aluna.'),t('O caminho é este:'),num(1,'<b>Problemas e desejos</b>O que ela vive e o que ela quer.'),num(2,'<b>Crenças</b>No que ela acredita hoje.'),num(3,'<b>Qual problema eu resolvo?</b>Onde tu entra.'),num(4,'<b>Os três mecanismos</b>O problema, a solução e o que te faz única.')]],
  [A,[d('oscila'),e('A dor número 1'),g('Falta de constância'),t('A agenda oscila e a renda também. Das 8 colegas que responderam a pesquisa, 5 marcaram uma dessas duas coisas.')]],
