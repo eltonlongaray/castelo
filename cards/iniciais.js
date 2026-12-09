@@ -3,10 +3,43 @@
 // Depois disso, o que vale é o que está no banco (editado pelo Elton e pela Larissa).
 // Formato do texto: "### " = subtítulo · "- " = item · "**x**" = negrito · linha em branco = novo parágrafo.
 window.CARDS_INICIAIS = [
+{ id: "01", ordem: 1, secao: "Identidade de marca", titulo: "Teste de arquétipo, habilidades e paixões", conteudo:
+`### Teste de arquétipos
+1. **Heroína** → Destino: o porquê
+2. **Maga** → Veículo: o quê, as ferramentas
+3. **Cuidadora** → Jeito: o como
+
+No teste, a Cuidadora ficou em 1º, e a Heroína e a Maga empataram. A ordem acima é a do papel de cada uma na marca da mentoria.
+
+### Habilidades e paixões
+Comunicar, cuidar, acolher, escuta ativa, perceber.` },
+
 { id: "02", ordem: 2, secao: "Identidade de marca", titulo: "Fontes, representações, cores e superpoderes", conteudo:
-`- **Superpoder:** "eu acolho e transformo".
-- **Representações:** mãos, toque, ambiente quente, velas, natureza, luz.
-- **Cores e fontes:** rever junto com o brand book (card 14). Preto não é cor da marca, só fundo ou contraste.` },
+`### Fontes e representações
+**Principal: Maga (Veículo, o quê e as ferramentas)**
+Fontes fora do comum, com um toque místico. Imagens: incenso, cristais, céu noturno. Não é obrigatório usar esses elementos: o importante é criar o clima.
+
+**Secundário: Cuidadora (Jeito, o como: + resultado = + acolhimento)**
+Fontes finas e delicadas, sans serif ou manuscritas, sem negrito. Imagens: campo de lavanda, hortelã, chá quentinho, vela aromatizada, cobertor aconchegante.
+
+**Atmosfera: Heroína (Destino, o porquê)**
+O e-book da Lila não traz fontes nem imagens pra Heroína. Sugestão: contraste forte, com o preto ao lado do nude.
+
+**Representações da marca hoje:** mãos, toque, ambiente quente, velas, natureza, luz.
+
+### Cores
+- **Maga:** roxo, lilás e azul de céu noturno.
+- **Cuidadora:** azul, amarelo, verde e rosa, em tons pastéis.
+- **Heroína:** o e-book não traz.
+- **Cores da marca hoje:** rosa e nude. Títulos em Cormorant Garamond, textos em Karla.
+- **Sugestão:** o preto entra só como contraste (textos e detalhes), junto com o nude, sem virar cor principal. Dá a firmeza da Heroína sem perder a delicadeza da Cuidadora.
+
+### Superpoderes
+- **Maga:** visão, fazer acontecer, liderança, cura, transformação, intuição.
+- **Cuidadora:** compaixão, generosidade, acolhimento, leveza, aconchego, suavidade.
+- **Heroína:** coragem, disciplina, foco, perseverança, resultado.
+
+**Superpoderes da marca dela:** acolhimento, leveza, transformação, intuição e coragem.` },
 
 { id: "03", ordem: 3, secao: "Identidade de marca", titulo: "Público-alvo e como posso ajudar", conteudo:
 `### Público-alvo
@@ -186,4 +219,13 @@ Tu vira a âncora e o espelho dela: reflete como ela está por fora e por dentro
 - Vínculo que Fica → Cliente que volta, agenda e renda mais constantes.
 
 Leve não é se poupar no atendimento. É estar com a bateria cheia, com energia e disposição pra cuidar da cliente e ainda aproveitar o teu momento: um tempo só teu, com a tua família ou naquela viagem que tu vive adiando.` },
+];
+
+// === BLOCO 2: TROCAS SEGURAS ===
+// Card que já existe no banco só é trocado se o texto dele ainda for EXATAMENTE o original
+// (ou seja, ninguém editou). Se alguém editou, fica como está.
+window.CARDS_TROCAS = [
+  { id: "02", de: `- **Superpoder:** "eu acolho e transformo".
+- **Representações:** mãos, toque, ambiente quente, velas, natureza, luz.
+- **Cores e fontes:** rever junto com o brand book (card 14). Preto não é cor da marca, só fundo ou contraste.` },
 ];

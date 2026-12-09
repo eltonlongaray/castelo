@@ -55,7 +55,7 @@
 <body>
 <main class="wrap" id="app"><p class="vazio">Carregando…</p></main>
 
-<script src="iniciais.js?v=2"></script>
+<script src="iniciais.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // === BLOCO 2: CONFIG E AJUDANTES ===
@@ -120,6 +120,15 @@ async function carregar(){
     if (ins.error) return app.innerHTML = `<p class="vazio">Não consegui criar os cards.<br><small>${esc(ins.error.message)}</small></p>`;
     r = await sb.from("cards_marca").select("*").order("ordem");
   }
+  // Trocas seguras: só substitui card que ninguém editou (texto igual ao original)
+  let trocou = false;
+  for (const t of (window.CARDS_TROCAS || [])) {
+    const atual = r.data.find(x => x.id === t.id), novo = (window.CARDS_INICIAIS || []).find(x => x.id === t.id);
+    if (!atual || !novo || atual.conteudo !== t.de) continue;
+    const up = await sb.from("cards_marca").update({ conteudo: novo.conteudo, titulo: novo.titulo }).eq("id", t.id).eq("atualizado_em", atual.atualizado_em);
+    if (!up.error) trocou = true;
+  }
+  if (trocou) r = await sb.from("cards_marca").select("*").order("ordem");
   cards = r.data || [];
   render();
 }
@@ -144,10 +153,8 @@ function render(){
     <p class="lead">O mapa da marca da Larissa, card por card. Tu e o Elton podem editar, e cada card mostra quando foi a última edição.</p>
     <div class="topo"><a class="btn ghost" href="../">← Castelo</a><a class="btn ghost" href="../mecanismos/" target="_blank" rel="noopener">👑 Ver a apresentação</a></div>
     <nav class="indice">${cards.map(c => `<a href="#c${esc(c.id)}">${esc(c.id)}</a>`).join("")}</nav>
-    <p class="secao">Identidade de marca</p>
-    <article class="card final"><div class="cab"><span class="n">01</span><h2>O caminho da aluna</h2></div>
-    <div class="corpo"><p>Fica pro final: é o caminho que a aluna da Larissa vai percorrer.</p></div></article>`;
-  let sec = "Identidade de marca";
+`;
+  let sec = "";
   for (const c of cards) {
     if (c.secao && c.secao !== sec) { sec = c.secao; html += `<p class="secao">${esc(sec)}</p>`; }
     html += htmlCard(c);
