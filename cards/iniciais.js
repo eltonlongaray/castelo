@@ -31,8 +31,9 @@ O e-book da Lila não traz fontes nem imagens pra Heroína. Sugestão: contraste
 - **Maga:** roxo, lilás e azul de céu noturno.
 - **Cuidadora:** azul, amarelo, verde e rosa, em tons pastéis.
 - **Heroína:** o e-book não traz.
-- **Cores da marca hoje:** rosa e nude. Títulos em Cormorant Garamond, textos em Karla.
-- **Sugestão:** o preto entra só como contraste (textos e detalhes), junto com o nude, sem virar cor principal. Dá a firmeza da Heroína sem perder a delicadeza da Cuidadora.
+- **Cores da marca (12/12):** tons de pele, pastéis, com suas variações e o branco. Nude rosado #EBB8A3, pêssego claro #F6D9CC, salmão suave #E09A80, terracota rosado #C8735A (destaques) e branco quente #FBF6F2. O cacau escuro #3B2B27 entra só nas letras e no contraste, no lugar do preto puro. Títulos em Cormorant Garamond, textos em Karla.
+- **O que inspira as cores:** café, cacau, terra e pétalas de flor rosadas que clareiam até o branco, como a flor de lótus.
+- **Na prática:** 60% do espaço com os fundos claros, 30% com o nude e o salmão, 10% com o terracota nos destaques.
 
 ### Superpoderes
 - **Maga:** visão, fazer acontecer, liderança, cura, transformação, intuição.
@@ -228,4 +229,5 @@ window.CARDS_TROCAS = [
   { id: "02", de: `- **Superpoder:** "eu acolho e transformo".
 - **Representações:** mãos, toque, ambiente quente, velas, natureza, luz.
 - **Cores e fontes:** rever junto com o brand book (card 14). Preto não é cor da marca, só fundo ou contraste.` },
+  { id: "02", de: "### Fontes e representações\n**Principal: Maga (Veículo, o quê e as ferramentas)**\nFontes fora do comum, com um toque místico. Imagens: incenso, cristais, céu noturno. Não é obrigatório usar esses elementos: o importante é criar o clima.\n\n**Secundário: Cuidadora (Jeito, o como: + resultado = + acolhimento)**\nFontes finas e delicadas, sans serif ou manuscritas, sem negrito. Imagens: campo de lavanda, hortelã, chá quentinho, vela aromatizada, cobertor aconchegante.\n\n**Atmosfera: Heroína (Destino, o porquê)**\nO e-book da Lila não traz fontes nem imagens pra Heroína. Sugestão: contraste forte, com o preto ao lado do nude.\n\n**Representações da marca hoje:** mãos, toque, ambiente quente, velas, natureza, luz.\n\n### Cores\n- **Maga:** roxo, lilás e azul de céu noturno.\n- **Cuidadora:** azul, amarelo, verde e rosa, em tons pastéis.\n- **Heroína:** o e-book não traz.\n- **Cores da marca hoje:** rosa e nude. Títulos em Cormorant Garamond, textos em Karla.\n- **Sugestão:** o preto entra só como contraste (textos e detalhes), junto com o nude, sem virar cor principal. Dá a firmeza da Heroína sem perder a delicadeza da Cuidadora.\n\n### Superpoderes\n- **Maga:** visão, fazer acontecer, liderança, cura, transformação, intuição.\n- **Cuidadora:** compaixão, generosidade, acolhimento, leveza, aconchego, suavidade.\n- **Heroína:** coragem, disciplina, foco, perseverança, resultado.\n\n**Superpoderes da marca dela:** acolhimento, leveza, transformação, intuição e coragem." },
 ];
