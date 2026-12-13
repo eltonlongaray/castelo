@@ -31,7 +31,7 @@ O e-book da Lila não traz fontes nem imagens pra Heroína. Sugestão: contraste
 - **Maga:** roxo, lilás e azul de céu noturno.
 - **Cuidadora:** azul, amarelo, verde e rosa, em tons pastéis.
 - **Heroína:** o e-book não traz.
-- **Cores da marca (12/12):** tons de pele, pastéis, com suas variações e o branco. Nude rosado #EBB8A3, pêssego claro #F6D9CC, salmão suave #E09A80, vermelho cobre #B5503C (destaques, a cor da Heroína) e branco quente #FBF6F2. O cacau escuro #3B2B27 entra só nas letras e no contraste, no lugar do preto puro. Títulos em Cormorant Garamond, textos em Karla.
+- **Cores da marca (12/12):** tons de pele, pastéis, com suas variações e o branco. Nude rosado #EBB8A3, pêssego claro #F6D9CC, salmão suave #E09A80, vermelho cobre #B5503C (destaques, a cor da Heroína) e creme #F5EDDA (fundo). O cacau escuro #3B2B27 entra só nas letras e no contraste, no lugar do preto puro. Títulos em Cormorant Garamond, textos em Karla.
 - **O que inspira as cores:** café, cacau, terra e pétalas de flor rosadas que clareiam até o branco, como a flor de lótus.
 - **Na prática:** 60% do espaço com os fundos claros, 30% com o nude e o salmão, 10% com o cobre nos destaques.
 
