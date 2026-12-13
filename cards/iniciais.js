@@ -81,7 +81,7 @@ Ela sabe que merece ser valorizada, mas a cliente não enxerga tudo o que ela es
 A culpa não é dela: ninguém ensinou como mostrar esse valor.
 
 ### Filosófico
-"Eu não deveria ter que me transformar em outra pessoa pra parecer profissional e conseguir clientes." *(escolhida pela Larissa, 09/12)*` },
+"Eu não deveria ter que virar outra pessoa, nem passar a vida pagando curso e correndo atrás de cliente, pra viver do que eu amo." *(ideia da Larissa, 09/12, juntada com as respostas das colegas em 13/12)*` },
 
 { id: "06.1", ordem: 6, secao: "Mecanismo de vendas", titulo: "Desvendando as crenças", conteudo:
 `As perguntas que mostram no que a massoterapeuta acredita. Perguntar **sem exemplo embaixo**: na primeira pesquisa, várias respostas repetiram os exemplos.
