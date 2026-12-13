@@ -53,6 +53,8 @@ main{flex:1;min-height:0;display:flex;overflow-y:auto;padding:20px 0;outline:non
 .fala{font:600 23px/1.22 var(--titulo);border-left:3px solid var(--rosa);padding-left:14px;text-wrap:pretty}
 .nuvem{display:flex;flex-wrap:wrap;gap:8px}
 .nuvem span{background:var(--claro);border-radius:12px;padding:8px 12px;font-size:17px;line-height:1.3}
+.poder b{display:block;font-size:15px;color:var(--suave);margin-bottom:6px}
+.nuvem span.on{background:var(--forte);color:#fff;font-weight:700}
 .eixo svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
 
 /* === BLOCO 4: BOTÕES E MÃOZINHA === */
@@ -120,7 +122,7 @@ const D={
 const V='<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.4 3.4L13 4.8"/></svg></i>';
 const d=n=>['desenho',D[n]],e=t=>['etapa',t],g=t=>['grande',t],s=t=>['sub',t],t=x=>['texto',x],z=x=>['destaque',x],x=h=>['explica',h];
 const ok=x=>['item',`${V}<span>${x}</span>`],num=(n,x)=>['item',`<i>${n}</i><span>${x}</span>`];
-const par=(a,b)=>['item par',`<span>${a}</span><strong>${b}</strong>`],fala=x=>['fala',x],nuvem=a=>['nuvem',a.map(x=>`<span>${x}</span>`).join('')];
+const par=(a,b)=>['item par',`<span>${a}</span><strong>${b}</strong>`],fala=x=>['fala',x],nuvem=a=>['nuvem',a.map(x=>`<span>${x}</span>`).join('')],poder=(n,a,on)=>['poder',`<b>${n}</b><div class="nuvem">${a.map(x=>`<span${on.includes(x)?' class="on"':''}>${x}</span>`).join('')}</div>`];
 const A='Problemas e desejos',B='Crenças',Q='Qual problema eu resolvo?',PA='Público-alvo';
 const I='Identidade de marca',cor=(c,n)=>`<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${c};border:1px solid var(--linha);vertical-align:-3px;margin-right:8px"></span>${n}`;
 const P='Mecanismo do problema',S='Mecanismo da solução',U='Mecanismo único';
@@ -130,7 +132,7 @@ const TELAS=[
  [I,[e('Teste de arquétipos'),g('Os meus arquétipos'),x('Cada arquétipo tem um papel: o destino, o veículo e o jeito.'),num(1,'<b>Heroína · destino, o porquê</b>Liberdade e resultado: viver da massagem e ter tempo pra mim.'),num(2,'<b>Maga · veículo, o quê</b>A transformação: o método que eu ensino.'),num(3,'<b>Cuidadora · jeito, o como</b>Acolhendo, com leveza.')]],
  [I,[e('Fontes e representações'),g('O que representa a minha marca'),x('Imagens e sensações que despertam os meus arquétipos.'),nuvem(['Mãos','Toque','Ambiente quente','Velas','Natureza','Luz']),t('Títulos em <b style="font-family:var(--titulo)">Cormorant Garamond</b>, delicada e elegante. Textos em <b>Karla</b>, moderna e fácil de ler.')]],
  [I,[e('Cores'),g('Tons de pele, em pastel'),x('A paleta que traduz o toque, o aconchego e o cuidado.'),t(cor('#EBB8A3','Nude rosado, nos desenhos')+'<br>'+cor('#F6D9CC','Pêssego claro, no fundo das palavras e dos números')+'<br>'+cor('#E09A80','Salmão suave, na barra de progresso e na linha das falas')+'<br>'+cor('#B5503C','Vermelho cobre, a cor da Heroína: nos destaques, no topo e no botão')+'<br>'+cor('#F5EDDA','Creme, no fundo')+'<br>'+cor('#3B2B27','Cacau, nas letras'))]],
- [I,[e('Super poderes'),g('Os super poderes da minha marca'),x('O que eu tenho de mais forte, somando os três arquétipos.'),nuvem(['Acolhimento','Leveza','Transformação','Intuição','Coragem'])]],
+ [I,[e('Super poderes'),g('Os super poderes da minha marca'),x('Os super poderes de cada arquétipo. Os 5 em destaque já foram pré-escolhidos: confere se quer trocar algum.'),poder('Heroína · destino',['Coragem','Disciplina','Foco','Perseverança','Resultado'],['Coragem']),poder('Maga · veículo',['Visão','Fazer acontecer','Liderança','Cura','Transformação','Intuição'],['Transformação','Intuição']),poder('Cuidadora · jeito',['Compaixão','Generosidade','Acolhimento','Leveza','Aconchego','Suavidade'],['Acolhimento','Leveza'])]],
  [I,[e('Habilidades e paixões'),g('O que eu faço bem e amo fazer'),x('Onde o meu talento encontra o que me dá prazer.'),nuvem(['Comunicar','Cuidar','Acolher','Escuta ativa','Perceber'])]],
  [PA,[e('Público-alvo'),g('Quem eu posso ajudar?'),x('A pessoa que vai comprar de mim.'),t('Massoterapeutas que já atendem: já sabem fazer massagem, já fizeram vários cursos e já têm clientes. Mas a agenda oscila, a renda também, e elas trabalham muito pra viver pouco.'),z('Elas focaram só na técnica, e agora estão presas a ela.')]],
  [PA,[e('Público-alvo'),g('Como eu posso ajudar?'),x('O que eu entrego pra ela.'),t('Mostro o caminho pra viver da massagem com agenda constante e clientes que voltam, cuidando do atendimento inteiro, do ambiente ao acompanhamento.'),z('Pra ela trabalhar menos horas, com leveza, e ter tempo pra si, pra família e pra viajar, como eu.')]],
