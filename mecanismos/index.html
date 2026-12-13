@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Karla:wght@400;500;700&display=swap">
 <style>
 /* === BLOCO 1: CORES E BASE === */
-:root{--fundo:#FBF6F2;--carta:#FFFFFF;--texto:#3B2B27;--suave:#75646A;--rosa:#E48F94;--forte:#B5503C;--claro:#FBE4E2;--linha:#EADCD8;
+:root{--fundo:#FBF6F2;--carta:#FFFFFF;--texto:#3B2B27;--suave:#75646A;--rosa:#E09A80;--forte:#B5503C;--claro:#F6D9CC;--linha:#EADCD8;
   --titulo:"Cormorant Garamond",Georgia,serif;--corpo:Karla,system-ui,sans-serif;--curva:cubic-bezier(0.22,1,0.36,1)}
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -86,7 +86,7 @@ main{flex:1;min-height:0;display:flex;overflow-y:auto;padding:20px 0;outline:non
 
 <script>
 // === BLOCO 5: DESENHOS ===
-const T='#3B2B27',R='#E48F94',F='#B5503C',C='#FBE4E2';
+const T='#3B2B27',R='#EBB8A3',F='#B5503C',C='#F6D9CC';
 const svg=d=>`<svg viewBox="0 0 260 130" fill="none" stroke="${T}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const onda=(y,o=1)=>`<path d="M14 ${y}q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="${R}" opacity="${o}"/>`;
 const casco='M42 58Q130 78 218 58Q206 98 172 98H88Q54 98 42 58Z';
@@ -129,7 +129,7 @@ const TELAS=[
  [I,[g('Identidade de marca'),x('Quem eu sou, o que eu tenho de mais forte e pra quem eu falo. É a base de tudo o que vem depois.')]],
  [I,[e('Teste de arquétipos'),g('Os meus arquétipos'),x('Cada arquétipo tem um papel: o destino, o veículo e o jeito.'),num(1,'<b>Heroína · destino, o porquê</b>Liberdade e resultado: viver da massagem e ter tempo pra mim.'),num(2,'<b>Maga · veículo, o quê</b>A transformação: o método que eu ensino.'),num(3,'<b>Cuidadora · jeito, o como</b>Acolhendo, com leveza.')]],
  [I,[e('Fontes e representações'),g('O que representa a minha marca'),x('Imagens e sensações que despertam os meus arquétipos.'),nuvem(['Mãos','Toque','Ambiente quente','Velas','Natureza','Luz']),t('Títulos em <b style="font-family:var(--titulo)">Cormorant Garamond</b>, delicada e elegante. Textos em <b>Karla</b>, moderna e fácil de ler.')]],
- [I,[e('Cores'),g('Tons de pele, em pastel'),x('A paleta que traduz o toque, o aconchego e o cuidado.'),t(cor('#EBB8A3','Nude rosado')+'<br>'+cor('#F6D9CC','Pêssego claro')+'<br>'+cor('#E09A80','Salmão suave')+'<br>'+cor('#B5503C','Vermelho cobre, nos destaques (a cor da Heroína)')+'<br>'+cor('#FBF6F2','Branco quente')+'<br>'+cor('#3B2B27','Cacau, só no contraste dos textos'))]],
+ [I,[e('Cores'),g('Tons de pele, em pastel'),x('A paleta que traduz o toque, o aconchego e o cuidado.'),t(cor('#EBB8A3','Nude rosado, nos desenhos')+'<br>'+cor('#F6D9CC','Pêssego claro, no fundo das palavras e dos números')+'<br>'+cor('#E09A80','Salmão suave, na barra de progresso e na linha das falas')+'<br>'+cor('#B5503C','Vermelho cobre, a cor da Heroína: nos destaques, no topo e no botão')+'<br>'+cor('#FBF6F2','Branco quente, no fundo')+'<br>'+cor('#3B2B27','Cacau, nas letras'))]],
  [I,[e('Super poderes'),g('Os super poderes da minha marca'),x('O que eu tenho de mais forte, somando os três arquétipos.'),nuvem(['Acolhimento','Leveza','Transformação','Intuição','Coragem'])]],
  [I,[e('Habilidades e paixões'),g('O que eu faço bem e amo fazer'),x('Onde o meu talento encontra o que me dá prazer.'),nuvem(['Comunicar','Cuidar','Acolher','Escuta ativa','Perceber'])]],
  [PA,[e('Público-alvo'),g('Quem eu posso ajudar?'),x('A pessoa que vai comprar de mim.'),t('Massoterapeutas que já atendem: já sabem fazer massagem, já fizeram vários cursos e já têm clientes. Mas a agenda oscila, a renda também, e elas trabalham muito pra viver pouco.'),z('Elas focaram só na técnica, e agora estão presas a ela.')]],
